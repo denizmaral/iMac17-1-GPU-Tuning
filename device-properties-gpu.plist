@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  iMac17,1 AMD Radeon R9 M390 (Pitcairn / GCN 1) Performance Properties
+
+  Merge this into your OpenCore config.plist under:
+  DeviceProperties → Add → PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)
+
+  The CAIL and PP properties work without WhateverGreen.
+  The shikigva/unfairgva/agdpmod properties require WhateverGreen.kext.
+-->
+<dict>
+	<key>PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)</key>
+	<dict>
+		<key>CAIL,CAIL_DisableDrmdmaPowerGating</key>
+		<integer>1</integer>
+		<key>CAIL,CAIL_DisableGfxCGPowerGating</key>
+		<integer>1</integer>
+		<key>CAIL,CAIL_DisableUVDPowerGating</key>
+		<integer>1</integer>
+		<key>CAIL,CAIL_DisableVCEPowerGating</key>
+		<integer>1</integer>
+		<key>CAIL,CAIL_DisableDynamicGfxMGPowerGating</key>
+		<integer>1</integer>
+		<key>CAIL,CAIL_DisableGmcPowerGating</key>
+		<integer>1</integer>
+		<key>CAIL,CAIL_DisableSAMUPowerGating</key>
+		<integer>1</integer>
+		<key>PP,PP_WorkLoadPolicyMask</key>
+		<integer>2</integer>
+		<key>shikigva</key>
+		<integer>128</integer>
+		<key>unfairgva</key>
+		<integer>1</integer>
+		<key>agdpmod</key>
+		<string>pikera</string>
+		<key>rebuild-device-tree</key>
+		<integer>1</integer>
+		<key>enable-gva-support</key>
+		<integer>1</integer>
+	</dict>
+</dict>
+</plist>
